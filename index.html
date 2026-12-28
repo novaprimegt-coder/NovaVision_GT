@@ -144,7 +144,7 @@ nav,.progress,.chat,.chat-fab,.modal-backdrop{isolation:isolate}
     <span class="eyebrow"><i></i> Marketing Digital + Desarrollo Web</span>
     <h1><span class="grad">Tu visión, llevada al mundo digital.</span></h1>
     <p class="lead">Creamos y fortalecemos la presencia digital de empresas, marcas, comercios, emprendimientos y proyectos mediante desarrollo web y soluciones de marketing digital.</p>
-        <div class="hero-meta"><span class="meta-pill">Guatemala</span><span class="meta-pill">Atención de servicios digitales en línea</span><span class="meta-pill">Empresa de OmniForce Evolution S.A.</span></div>
+        <div class="hero-meta"><span class="meta-pill">Guatemala</span><span class="meta-pill">Atención de servicios digitales en línea</span><span class="meta-pill">Marca independiente</span></div>
   </div>
 </section>
 
@@ -194,7 +194,7 @@ nav,.progress,.chat,.chat-fab,.modal-backdrop{isolation:isolate}
   </div>
 </section>
 </main>
-<footer><div class="shell footer-row"><div><strong>NovaVision GT</strong> · Marketing Digital y Desarrollo Web</div><div>© 2026 NovaVision GT · Bajo resguardo de OmniForce Evolution S.A.</div></div></footer>
+<footer><div class="shell footer-row"><div><strong>NovaVision GT</strong> · Marketing Digital y Desarrollo Web</div><div>© 2026 NovaVision GT</div></div></footer>
 
 <div class="modal-backdrop" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="backdropClose(event)">
   <div class="modal">
@@ -358,7 +358,7 @@ const companyKnowledge={
   purpose:'Convertir ideas, necesidades y objetivos empresariales en soluciones digitales que permitan a cada cliente mejorar su presencia, comunicación, funcionamiento y desarrollo dentro de los entornos digitales.',
   objective:'Desarrollar soluciones de presencia digital y marketing que integren tecnología, diseño y comunicación para mejorar la forma en que empresas, marcas, comercios y proyectos se presentan, funcionan y promocionan en internet.',
   values:['Innovación','Calidad','Responsabilidad','Creatividad','Claridad','Eficiencia','Profesionalismo','Evolución continua','Compromiso'],
-  slogan:'Tu visión, llevada al mundo digital.',parent:'OmniForce Evolution S.A.',country:'Guatemala',coverage:'Guatemala y atención de servicios digitales en línea',created:'03/11/2026'
+  slogan:'Tu visión, llevada al mundo digital.',country:'Guatemala',coverage:'Guatemala y atención de servicios digitales en línea',created:'03/11/2026'
 };
 
 const chatState={
@@ -609,13 +609,13 @@ function recommendService(n){
 }
 function compareAnswer(ids){const [a,b]=ids.slice(0,2),sa=services[a],sb=services[b],ka=serviceKnowledge[a],kb=serviceKnowledge[b];return {text:`La diferencia principal es esta:\n\n${sa.title}: ${ka.benefit}\n\n${sb.title}: ${kb.benefit}\n\nSi me dices qué quieres conseguir, puedo orientarte entre los dos sin darte una respuesta genérica.`,suggestions:[{label:`Elegir ${sa.title}`,text:`Creo que necesito ${sa.title}, oriéntame`},{label:`Elegir ${sb.title}`,text:`Creo que necesito ${sb.title}, oriéntame`},{label:'Contarte mi objetivo',text:'Quiero contarte qué necesito'}]}}
 function institutionalAnswer(n){
+  if(n.includes('omniforce')||n.includes('matriz')||n.includes('pertenece'))return{hit:true,text:'NovaVision GT no anuncia una empresa matriz.'};
   if(n.includes('mision'))return{hit:true,text:`Nuestra misión es ${companyKnowledge.mission}`};
   if(n.includes('vision'))return{hit:true,text:`Nuestra visión es ${companyKnowledge.vision}`};
   if(n.includes('proposito'))return{hit:true,text:`Nuestro propósito es ${companyKnowledge.purpose}`};
   if(n.includes('objetivo'))return{hit:true,text:`Nuestro objetivo general es ${companyKnowledge.objective}`};
   if(n.includes('valor')||n.includes('valores'))return{hit:true,text:`Nuestros valores institucionales son: ${naturalJoin(companyKnowledge.values)}.`};
   if(n.includes('eslogan')||n.includes('slogan'))return{hit:true,text:`Nuestro eslogan es: “${companyKnowledge.slogan}”`};
-  if(n.includes('omniforce')||n.includes('matriz')||n.includes('pertenece'))return{hit:true,text:`Sí. NovaVision GT pertenece oficialmente a ${companyKnowledge.parent}.`};
   if(n.includes('cuando se creo')||n.includes('fecha')||n.includes('creacion')||n.includes('lanzamiento'))return{hit:true,text:`NovaVision GT fue creada y lanzada oficialmente el ${companyKnowledge.created}.`};
   if(n.includes('pais')||n.includes('cobertura')||n.includes('donde trabajan')||n.includes('donde estan'))return{hit:true,text:`Nuestra base está en ${companyKnowledge.country}. La cobertura definida es ${companyKnowledge.coverage}.`};
   if(n.includes('facebook')||n.includes('instagram')||n.includes('tiktok')||n.includes('clapper')||n.includes('redes'))return{hit:true,text:'NovaVision GT tiene canales oficiales en Facebook, Instagram, TikTok y Clapper. Puedes abrirlos directamente desde la sección “Canales oficiales” de esta página.'};
